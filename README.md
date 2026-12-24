@@ -1,6 +1,6 @@
 ﻿# Teater Kaus Kaki: Ask First, Please!
 
-![Teater Kaus Kaki](thumbnail-840x472.png)
+![Teater Kaus Kaki](thumbnail-840x472.jpg)
 
 Gim edukasi Bahasa Inggris tentang meminta izin dengan sopan. Comot si buaya kaus kaki suka main comot: menerobos pintu, mencaplok krayon, dan menyerobot ayunan. Murid membuat boneka kaus kaki sendiri, menyusun kalimat "May I...?" di papan flanel, mengucapkannya lewat boneka, lalu mendengarkan jawabannya: boleh, tunggu, atau tidak boleh.
 

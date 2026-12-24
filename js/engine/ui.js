@@ -226,7 +226,7 @@
       };
       if (jenis === 'catatan') HAL = Laporan.hal();
       if (!HAL) {
-        var P = D.profil, ke = 0, wadah = U.h('div', 'geser-pengembang'), kartu = U.h('div', 'kartu-pengembang'), bawah = U.h('div', 'isi-panel');
+        var P = D.profil, ke = 0, wadah = U.h('div', 'geser-pengembang'), kartu = U.h('div', 'kartu-pengembang'), bawah = U.h('div', 'urutan-baris');
         var urutan = U.h('p', 'urutan-pengembang'), titikH = U.h('div', 'titik-halaman');
         kartu.setAttribute('data-cek', 'info pengembang');
         kartu.setAttribute('aria-live', 'polite');
@@ -240,7 +240,8 @@
           var p = P[ke], foto = Seni.gambar(p.foto);
           kartu.innerHTML = '<div class="foto-pengembang">' + (foto ? '<img src="' + foto + '" alt="' + esc(p.fotoAlt) + '">' : '') + '</div>' +
             '<div class="data-pengembang"><b class="nama-pengembang">' + esc(p.nama) + '</b>' + p.baris.map(barisData).join('') + '<span>' + esc(D.tahun) + '</span></div>' +
-            (p.daftar ? '<div class="prestasi"><b>' + esc(p.daftarJudul) + '</b>' + daftar(p.daftar) + '</div>' : '');
+            (p.daftar ? '<div class="prestasi"><b>' + esc(p.daftarJudul) + '</b>' + daftar(p.daftar) + '</div>' : '') +
+            (p.bawah ? '<div class="bawah-pengembang">' + p.bawah.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '');
           urutan.textContent = U.fmt(D.urutan, { n: ke + 1, t: P.length });
           titikH.innerHTML = P.map(function (x, j) { return '<span class="' + (j === ke ? 'aktif' : '') + '"></span>'; }).join('');
         };

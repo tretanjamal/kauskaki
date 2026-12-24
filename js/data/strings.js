@@ -39,6 +39,9 @@ window.STR = {
     { mulai: 99, teks: 'Hari ini kamu dalangnya. Bantu Soki minta izin dengan sopan, ya!' }
   ],
   ekstraSopan: 'Ekstra sopan! +{n}',
+  /* tanda kecil di dekat tombol Dengar lagi, Dengar pelan, dan Tombol Mulut */
+  tanda: { putar: 'Memutar ulang...', putarPelan: 'Memutar pelan...', tirukan: 'Sekarang tirukan!', selesaiPutar: 'Sudah diputar!',
+    kosong: 'Belum ada kalimat.', ucapSelesai: 'Kalimat lengkap!', ucapKurang: 'Sedikit lagi!' },
   adegan: 'Adegan {n}: {j}',
   ulangAdegan: 'Ulang Adegan: {j}',
 
@@ -56,6 +59,10 @@ window.STR = {
     giliran: 'Giliranmu! Tahan Tombol Mulut sambil mengucapkan kalimatnya.',
     giliranMik: 'Giliranmu! Ucapkan kalimatnya, mulut Soki ikut bergerak.',
     belumHabis: 'Ucapkan sampai habis, ya. Tahan lebih lama.',
+    /* sesudah murid menirukan kalimat sampai habis. Lafal tidak dinilai, jadi yang dipuji adalah usahanya. */
+    pujiUcap1: 'Hebat! Kalimatmu selesai diucapkan.',
+    pujiUcap2: 'Bagus! Kamu mengucapkannya sampai habis.',
+    pujiUcap3: 'Keren! Penonton mendengar kalimatmu.',
     jawab: '{n} menjawab. Apa yang Soki lakukan sekarang?',
     jawabOtomatis: '{n} menjawab. Dengarkan baik-baik.',
     pilih: 'Siapa yang kamu tanya? Ketuk bonekanya.',
@@ -354,7 +361,9 @@ window.STR = {
           baris: ['UPTD SMPN 2 Robatal', 'jamaluddin551@guru.smp.belajar.id', { ikon: 'instagram', alt: 'Instagram', teks: 'tretanjamal' }],
           daftarJudul: 'Prestasi dan Pengalaman',
           daftar: ['Narasumber Digitalisasi Pembelajaran Kemendikdasmen', 'Guru Pejuang Digital', 'Juara 1 Lomba Inovasi Guru SMP Kabupaten Sampang 2026',
-            'Juara 1 Guru Inspiratif SMP Kabupaten Sampang 2026', 'Komunitas Belajar Terbaik BLPT Kemendikdasmen 2024']
+            'Juara 1 Guru Inspiratif SMP Kabupaten Sampang 2026', 'Komunitas Belajar Terbaik BLPT Kemendikdasmen 2024'],
+          /* teks saja, bukan tautan (standar studio: tanpa tautan keluar) */
+          bawah: ['Pengembang taneyan.com', 'CV: yukmain.id/tretanjamal']
         },
         { nama: 'Sari Rakhmawati', foto: 'pengembang2', fotoAlt: 'Foto Sari Rakhmawati', baris: ['SDN Pasarenan 2 Kecamatan Kedungdung'] }
       ]

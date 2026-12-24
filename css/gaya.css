@@ -139,6 +139,16 @@ button { font-family: inherit; color: inherit; }
 .tombol.mulut > .badan { border-radius: 50%; background-color: var(--plum); padding: 0; }
 .tombol.mulut > .badan::after { border-radius: 50%; border-color: rgba(255, 244, 223, .5); }
 .cincin-mulut { position: absolute; pointer-events: none; }
+.cincin-mulut.selesai #pt-cincin-isi { stroke: var(--hijau); }
+/* tanda kecil di atas tombol Dengar lagi (kiri) dan Tombol Mulut (kanan) */
+.tanda-tombol { position: absolute; z-index: 14; display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 18px 0 12px; pointer-events: none; white-space: nowrap; color: var(--benang); background: var(--krem); border: 3px solid var(--benang); border-radius: 25px; box-shadow: 0 5px 0 rgba(20, 10, 6, .35); font: 700 24px/1.2 var(--isi); }
+.tanda-tombol.kiri { left: 24px; top: 444px; transform-origin: 40px 100%; }
+.tanda-tombol.kanan { right: 14px; top: 440px; transform-origin: calc(100% - 60px) 100%; }
+.tanda-tombol.benar { color: #fff; background: #1F6B3A; }
+.hp .tanda-tombol { height: 56px; font-size: 28px; border-radius: 28px; }
+.hp .tanda-tombol.kiri { left: 8px; top: 376px; }
+.hp .tanda-tombol.kanan { right: 8px; top: 360px; }
+.tombol.memutar > .badan { background-color: var(--kuning); animation: denyut .7s ease-in-out infinite; }
 .chip-mik { position: absolute; display: none; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; background: var(--denim); border: 3px solid var(--benang); }
 .chip-mik.nyala { display: flex; }
 .berdenyut { animation: denyut 1.2s ease-in-out infinite; }
@@ -192,11 +202,16 @@ button { font-family: inherit; color: inherit; }
 .prestasi { grid-column: 1 / -1; }
 .prestasi b { font: 600 28px/1.2 var(--judul); color: var(--plum); }
 .prestasi .daftar-info { margin-top: 6px; gap: 2px; }
+.bawah-pengembang { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 36px; font-weight: 700; color: var(--plum); }
+/* baris bawah profil pertama menambah tinggi: foto diperkecil, urutan dan titik halaman sebaris */
+.panel-pengembang .foto-pengembang { width: 184px; height: 184px; }
+.panel-pengembang .kartu-pengembang { row-gap: 8px; }
+.urutan-baris { display: flex; justify-content: center; align-items: center; gap: 20px; }
 .baris-ikon { display: inline-flex; align-items: center; gap: 10px; }
 .baris-ikon img { width: 34px; height: 34px; flex: none; }
 .urutan-pengembang { margin: 0; font: 700 24px/1 var(--isi); }
 .hp .kartu-pengembang { min-height: 380px; gap: 6px 36px; }
-.hp .foto-pengembang { width: 190px; height: 190px; }
+.hp .panel-pengembang .foto-pengembang { width: 170px; height: 170px; }
 .titik-halaman { display: flex; gap: 14px; }
 .titik-halaman span { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--benang); background: var(--krem); }
 .titik-halaman span.aktif { background: var(--plum); }

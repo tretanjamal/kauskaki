@@ -601,13 +601,41 @@
     st.ucap = { progres: 0, perlu: perlu, gagal: 0, kata: kalimat.split(/\s+/).length, lewatMik: false };
     await tunggu('ucap');
     m.disabled = true; m.classList.remove('berdenyut'); m.classList.remove('ditekan');
-    if (st.ucap.lewati) st.skor.ucapSemua = false; else Save.data.ucap[st.ucap.lewatMik ? 'mik' : 'tombol']++;
-    st.ucap = null; st.tahan = false; aturCincin(0);
+    var lewati = st.ucap.lewati;
+    if (lewati) st.skor.ucapSemua = false; else Save.data.ucap[st.ucap.lewatMik ? 'mik' : 'tombol']++;
+    st.ucap = null; st.tahan = false;
     UI.sembunyiTangan(true);
-    Aud.sfx('good'); st.ooh = 0.6;
-    await jeda(300);
+    if (lewati) { aturCincin(0); hapusTanda(); }
+    else await pujiUcap(m);
     hapusBalon('soki');
   }
+  /* umpan balik sesudah murid menirukan kalimat (masukan kurator): cincin penuh hijau, semua kata bergaris bawah,
+     tanda "Kalimat lengkap!", partikel, penonton bertepuk, dan pujian Kak Ayu. Lafal tidak dinilai. */
+  async function pujiUcap(m) {
+    var c = $('pt-cincin');
+    aturCincin(1); c.classList.add('selesai');
+    sorotKata('soki', 999);
+    Aud.sfx('good'); Aud.sfx('tepuk', 0.7);
+    st.ooh = 0.6; st.tepuk = 0.9;
+    UI.ledak(m.offsetLeft + m.offsetWidth / 2, m.offsetTop + m.offsetHeight / 2, 16);
+    UI.lompat(m); UI.lompat($('balon-soki'));
+    tanda(STR.tanda.ucapSelesai, 'kanan benar', 'centang');
+    st.pujiKe = (st.pujiKe || 0) % 3 + 1;
+    arahan(STR.arahan['pujiUcap' + st.pujiKe], 'senang');
+    await jeda(1200);
+    c.classList.remove('selesai'); aturCincin(0); hapusTanda();
+  }
+  /* tanda kecil di dekat tombol: 'kiri' (Dengar lagi, Pelan) atau 'kanan' (Tombol Mulut). ms = hilang sendiri */
+  function tanda(teks, cls, ikon, ms) {
+    hapusTanda();
+    var el = U.h('div', 'tanda-tombol ' + cls, UI.ikon(ikon, 32, /benar/.test(cls) ? '#FFFFFF' : '#3A2316') + '<span data-cek="tanda tombol">' + UI.esc(teks) + '</span>');
+    el.id = 'pt-tanda'; el.setAttribute('role', 'status');
+    root.appendChild(el);
+    if (!UI.kurangi) Tween.run(220, function (e) { el.style.scale = (0.7 + 0.3 * e).toFixed(3); }, Ease.easeOutBack);
+    if (ms) Tween.wait(ms).then(function () { el.remove(); });
+    return el;
+  }
+  function hapusTanda() { var e = $('pt-tanda'); if (e) e.remove(); }
   function aturCincin(k) {
     var c = $('pt-cincin-isi'); if (!c) return;
     c.setAttribute('stroke-dasharray', (2 * Math.PI * 66 * Math.max(0, Math.min(1, k))).toFixed(1) + ' 999');
@@ -617,6 +645,9 @@
     var u = st.ucap;
     if (!u || st.fase !== 'ucap' || u.progres >= 1 || u.progres === 0) return;
     u.gagal++; u.progres = 0; aturCincin(0);
+    sorotKata('soki', -1);
+    Aud.sfx('pluk'); UI.goyang($('pt-mulut'));
+    tanda(STR.tanda.ucapKurang, 'kanan', 'mulut', 1800);
     arahan(STR.arahan.belumHabis, 'berpikir');
     if (Save.data.settings.santai && !$('pt-lewati')) {
       var l = Input.button('<span class="label-tombol">' + UI.esc(STR.tombol.lewati) + '</span>', 'kedua', function () { if (st.ucap) { st.ucap.lewati = true; l.remove(); if (st.tunggu) st.tunggu(true); } },
@@ -1053,9 +1084,22 @@
     if (st.fase === 'ucap' && st.ucap) { k = 'soki'; teks = $('balon-soki') ? $('balon-soki').textContent : null; }
     else if (st.fase === 'jawab') { k = a.lawan; teks = a.jawaban.teks; }
     else if (a) { k = a.lawan; teks = a.panggil; }
-    if (!teks) return;
+    if (!teks) { tanda(STR.tanda.kosong, 'kiri', 'dengar', 1600); return; }
     Voice.stop();
-    bicara(k, teks, { pelan: pelan }).catch(function () { });
+    /* umpan balik tombol (masukan kurator): tombol menyala dan bertanda selama kalimat diputar, lalu ajakan sesudahnya */
+    var b = $(pelan ? 'pt-pelan' : 'pt-dengar'), fase = st.fase, ke = st.putarKe = (st.putarKe || 0) + 1;
+    $('pt-dengar').classList.remove('memutar'); $('pt-pelan').classList.remove('memutar');
+    b.classList.add('memutar');
+    var el = tanda(pelan ? STR.tanda.putarPelan : STR.tanda.putar, 'kiri', pelan ? 'pelan' : 'dengar');
+    bicara(k, teks, { pelan: pelan }).then(function () {
+      if (st.putarKe !== ke) return;
+      b.classList.remove('memutar');
+      if (!el.parentNode) return;
+      if (st.fase !== fase) { el.remove(); return; }
+      Aud.sfx('pilih');
+      if (fase === 'ucap' && st.ucap) { tanda(STR.tanda.tirukan, 'kiri', 'mulut', 2000); if (!st.tahan) UI.lompat($('pt-mulut')); }
+      else tanda(STR.tanda.selesaiPutar, 'kiri', 'centang', 1400);
+    }).catch(function () { });
   }
 
   /* ---------- loop: napas, kedip, mulut, penonton ---------- */
