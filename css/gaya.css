@@ -245,6 +245,10 @@ button { font-family: inherit; color: inherit; }
 .panel-mik .baris-tombol .tombol { min-width: 350px; }
 /* label tab Referensi lebih panjang dari tab Informasi */
 .panel-referensi .tombol.tab:not(.tutup-tab) { min-width: 290px; }
+/* tab KA paling padat: baris dirapatkan supaya rujukan tidak keluar panel */
+.panel-referensi .teks-info.isi-tab { gap: 6px; }
+.panel-referensi .baris-info { gap: 5px; }
+.panel-referensi .baris-info > div { padding: 1px 14px; }
 .baris-tombol { display: flex; gap: 18px; justify-content: center; }
 .baris-tombol .tombol { position: relative; min-width: 260px; height: 82px; }
 
@@ -369,7 +373,7 @@ button { font-family: inherit; color: inherit; }
 .hp .panel-tirai .kecil-info { font-size: 24px; line-height: 1.15; }
 
 /* ---------- gerak (dimatikan untuk foto dan Kurangi animasi) ---------- */
-body.foto *, body.kurangi-gerak .berdenyut, body.kurangi-gerak .tunjuk { animation: none !important; }
+body.foto *, body.kurangi-gerak .berdenyut, body.kurangi-gerak .memutar > .badan, body.kurangi-gerak .tunjuk { animation: none !important; }
 body.foto * { transition: none !important; }
 
 /* ---------- tata letak HP (skala di bawah 0,7) ---------- */

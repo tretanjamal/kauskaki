@@ -601,7 +601,8 @@
     st.ucap = { progres: 0, perlu: perlu, gagal: 0, kata: kalimat.split(/\s+/).length, lewatMik: false };
     await tunggu('ucap');
     m.disabled = true; m.classList.remove('berdenyut'); m.classList.remove('ditekan');
-    var lewati = st.ucap.lewati;
+    var lewati = st.ucap.lewati, tombolLewati = $('pt-lewati');
+    if (tombolLewati) tombolLewati.remove();
     if (lewati) st.skor.ucapSemua = false; else Save.data.ucap[st.ucap.lewatMik ? 'mik' : 'tombol']++;
     st.ucap = null; st.tahan = false;
     UI.sembunyiTangan(true);
@@ -651,7 +652,7 @@
     arahan(STR.arahan.belumHabis, 'berpikir');
     if (Save.data.settings.santai && !$('pt-lewati')) {
       var l = Input.button('<span class="label-tombol">' + UI.esc(STR.tombol.lewati) + '</span>', 'kedua', function () { if (st.ucap) { st.ucap.lewati = true; l.remove(); if (st.tunggu) st.tunggu(true); } },
-        { id: 'lewati', x: Stage.hp ? 1010 : 1010, y: Stage.hp ? 330 : 400, w: 170, h: 76 });
+        { id: 'lewati', x: Stage.hp ? 1010 : 1010, y: Stage.hp ? 268 : 350, w: 170, h: 76 });
       l.id = 'pt-lewati';
       root.appendChild(l);
     }
@@ -1079,6 +1080,7 @@
   }
   /* Dengar lagi / Pelan: kalimat terakhir yang relevan (kalimat Soki saat giliran mengucapkan, jawaban lawan, atau sapaan) */
   function ulangDengar(pelan) {
+    if (st.fase === 'ucap' && !st.ucap) return;   // pujian sedang tampil
     if (UI.cekSenyap('en-US')) return;
     var k = null, teks = null, a = st.a;
     if (st.fase === 'ucap' && st.ucap) { k = 'soki'; teks = $('balon-soki') ? $('balon-soki').textContent : null; }
